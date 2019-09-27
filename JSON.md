@@ -38,7 +38,6 @@
 
 ## BioSample ##
 * MicrobeDB.jp JSON (DM4) モデル
-
 ```
 [
   {
@@ -337,7 +336,7 @@ https://github.com/ddbj/ddbj_validator/wiki/DDBJ-Annotated-Sequence-Validator
 
 ```
 {
-  "identifier" : "taxid:1148",
+  "identifier" : "1148",
   "type" : "Taxon",
   "equivalentName" : [ "Synechocystis sp. (strain PCC 6803)", "Synechocystis sp. (PCC 6803)" ],
   "geneticCode" : "GeneticCode11",
