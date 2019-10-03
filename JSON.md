@@ -333,6 +333,7 @@ https://github.com/ddbj/ddbj_validator/wiki/DDBJ-Annotated-Sequence-Validator
 }
 ```
 ## Taxonomy ##
+* http://ddbj.nig.ac.jp/ontologies/taxonomy/1148
 
 ```
 {
@@ -353,50 +354,4 @@ https://github.com/ddbj/ddbj_validator/wiki/DDBJ-Annotated-Sequence-Validator
   "sameAs" : [ "taxobo2:1148", "taxddbj:1148", "taxncbi:1148", "taxobo0:1148", "taxobo1:1148" ]
 }
 
-
-```
-```
-@base <http://ddbj.nig.ac.jp/ontologies/taxonomy/> .
-@prefix : <> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix dc: <http://purl.org/dc/elements/1.1/> .
-@prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix taxid: <http://identifiers.org/taxonomy/> .
-@prefix taxddbj: <http://ddbj.nig.ac.jp/ontologies/taxonomy/> .
-@prefix taxncbi: <http://www.ncbi.nlm.nih.gov/taxonomy/> .
-@prefix taxobo0: <http://purl.obolibrary.org/obo/NCBITaxon_> .
-@prefix taxobo1: <http://purl.org/obo/owl/NCBITaxon#> .
-@prefix taxobo2: <http://www.berkeleybop.org/ontologies/owl/NCBITaxon#> .
-@prefix taxup: <http://purl.uniprot.org/taxonomy/> .
-@prefix pubmed: <http://identifiers.org/pubmed/> .
-
-taxid:1148      a       :Taxon .
-taxid:1148      rdfs:subClassOf taxid:1142 .
-taxid:1148      dcterms:identifier      1148 .
-taxid:1148      owl:sameAs      taxddbj:1148 .
-taxid:1148      owl:sameAs      taxncbi:1148 .
-taxid:1148      owl:sameAs      taxobo0:1148 .
-taxid:1148      owl:sameAs      taxobo1:1148 .
-taxid:1148      owl:sameAs      taxobo2:1148 .
-taxid:1148      rdfs:seeAlso    taxup:1148 .
-taxid:1148      :rank   :Species .
-taxid:1148      :geneticCode    :GeneticCode11 .
-taxid:1148      :geneticCodeMt  :GeneticCode0 .
-taxid:1148      rdfs:label      "Synechocystis sp. PCC 6803" .
-taxid:1148      :scientificName "Synechocystis sp. PCC 6803" .
-taxid:1148      :synonym        "Aphanocapsa sp. (strain N-1)" .
-taxid:1148      :synonym        "Aphanocapsa sp. N-1" .
-taxid:1148      :misspelling    "Synechocystis 6803" .
-taxid:1148      :misspelling    "Synechocystis PCC6803" .
-taxid:1148      :synonym        "Synechocystis sp. (ATCC 27184)" .
-taxid:1148      :equivalentName "Synechocystis sp. (PCC 6803)" .
-taxid:1148      :equivalentName "Synechocystis sp. (strain PCC 6803)" .
-taxid:1148      :synonym        "Synechocystis sp. ATCC 27184" .
-taxid:1148      :includes       "Synechocystis sp. PCC 6803 A" .
-taxid:1148      :includes       "Synechocystis sp. PCC 6803 B" .
-taxid:1148      :misspelling    "Synechocystis sp. PCC6803" .
-taxid:1148      :misspelling    "Synechocystis sp.PCC6803" 
 ```
