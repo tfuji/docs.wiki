@@ -1,13 +1,17 @@
-# JSON #
-様々なリソースに関して、Elasticsearchロード用JSONを設計する
+# DDBJ JGA/DRA/BioSample/BioProject JSON #
+各レコード／オブジェクトについてElasticsearchロード用JSONを設計する
 
-## Common ##
-* BioSample JSONに基づいて共通構造案
+## 関連情報 ##
+* https://github.com/inutano/sra_metadata_toolkit (DBCLS太田さん)
+* MicrobeDB.jp BioSample JSON (DM4) モデル
+
+## 基本構造 ##
+* BioSample JSONに基づいた共通構造案
    * Setは配列で扱う
    * Mandatory Element: identifier, name, title, description, dateCreated, dateModified, datePublished
    * Optional Element:  organism, db_xrefs, attributes, qualifiers,...
+
 ```
-[
   {
     "identifier": "",
     "dateCreated": "",
@@ -16,20 +20,10 @@
     "name": "",
     "title": "",
     "description": "",
-    "organism": {
-      "name": "",
-      "identifier": ""
-    },
     "db_xrefs": [
       {
         "name": "",
         "identifier": ""
-      }
-    ],
-    "attributes": [
-      {
-        "name": "",
-        "value": ""
       }
     ]
   }
@@ -37,8 +31,54 @@
 ```
 
 ## BioSample ##
-* MicrobeDB.jp JSON (DM4) モデル
+
+### XML ###
 ```
+%efetch -db biosample -id SAMN12022782  -format full -mode xml
+<?xml version="1.0" ?>
+<BioSampleSet>
+<BioSample access="public" publication_date="2019-06-11T00:00:00.000" last_update="2019-06-11T15:32:24.313" submission_date="2019-06-11T14:22:06.180" id="12022782" accession="SAMN12022782">
+   <Ids>
+     <Id db="BioSample" is_primary="1">SAMN12022782</Id>
+     <Id db_label="Sample name">template_blank3_2018</Id>
+     <Id db="SRA">SRS4946609</Id>
+   </Ids>
+   <Description>
+     <Title>AA</Title>
+     <Organism taxonomy_id="1628154" taxonomy_name="pollen metagenome">
+       <OrganismName>pollen metagenome</OrganismName>
+     </Organism>
+   </Description>
+   <Owner>
+     <Name>Penn State University</Name>
+     <Contacts>
+       <Contact email="sponslerdb@gmail.com">
+         <Name>
+           <First>Douglas</First>
+           <Last>Sponsler</Last>
+         </Name>
+       </Contact>
+     </Contacts>
+   </Owner>
+   <Models>
+     <Model>Metagenome or environmental</Model>
+   </Models>
+   <Package display_name="Metagenome or environmental; version 1.0">Metagenome.environmental.1.0</Package>
+   <Attributes>
+     <Attribute attribute_name="host" harmonized_name="host" display_name="host">honey bee colony</Attribute>
+     <Attribute attribute_name="isolation_source" harmonized_name="isolation_source" display_name="isolation source">pollen</Attribute>
+     <Attribute attribute_name="collection_date" harmonized_name="collection_date" display_name="collection date">2017-05-29</Attribute>
+     <Attribute attribute_name="geo_loc_name" harmonized_name="geo_loc_name" display_name="geographic location">USA:Pennsylvania:Philadelphia</Attribute>
+     <Attribute attribute_name="lat_lon" harmonized_name="lat_lon" display_name="latitude and longitude">39.950932 N 75.169833 W</Attribute>
+     <Attribute attribute_name="replicate">27</Attribute>
+   </Attributes>
+   <Links/>
+   <Status status="live" when="2019-06-11T14:22:06.180"/>
+ </BioSample>
+ </BioSampleSet>
+```
+
+### JSON ###
 [
   {
     "identifier": "SAMN12022782",
@@ -88,23 +128,73 @@
   }
 ]
 ```
+
 ## BioProject ##
-* 太田さんに確認、https://github.com/inutano/sra_metadata_toolkit
 
-## DRA ##
-* 太田さんに確認
+### XML ###
 
-### SUBMISSION ###
-### STUDY ### 
-### RUN ### 
-### SAMPLE ###
-### EXPERIMENT ### 
-### ANALYSIS ###
+```
+%efetch -db bioproject -id PRJNA51625  -format full -mode xml
+<?xml version="1.0" ?>
+<RecordSet><DocumentSummary uid="51625">
+    <Project>
+        <ProjectID>
+            <ArchiveID accession="PRJNA51625" archive="NCBI" id="51625"/>
+        </ProjectID>
+        <ProjectDescr>
+            <Name>Epichloe festucae Fl1</Name>
+            <Title>Epichloe festucae Fl1 genome sequencing</Title>
+            <ProjectReleaseDate>2011-09-19T00:00:00Z</ProjectReleaseDate>
+            <LocusTagPrefix biosample_id="SAMN02981348">EFESTFL1</LocusTagPrefix>
+        </ProjectDescr>
+        <ProjectType>
+            <ProjectTypeSubmission>
+                <Target capture="eWhole" material="eGenome" sample_scope="eMonoisolate">
+                    <Organism species="35717" taxID="877507">
+                        <OrganismName>Epichloe festucae Fl1</OrganismName>
+                        <Strain>Fl1</Strain>
+                        <Supergroup>eEukaryotes</Supergroup>
+                        <GenomeSize units="Kb">35800.000000</GenomeSize>
+                    </Organism>
+                </Target>
+                <Method method_type="eSequencing"/>
+                <Objectives>
+                    <Data data_type="eAssembly"/>
+                </Objectives>
+                <ProjectDataTypeSet>
+                    <DataType>Genome sequencing and assembly</DataType>
+                </ProjectDataTypeSet>
+            </ProjectTypeSubmission>
+        </ProjectType>
+    </Project>
+    <Submission submitted="2010-08-19">
+        <Description>
+            <!-- Submitter information has been removed -->
+            <Organization role="owner" type="center">
+                <Name abbr="University of Kentucky">University of Kentucky</Name>
+                <!-- Contact information has been removed -->
+            </Organization>
+            <Access>public</Access>
+        </Description>
+    </Submission>
+</DocumentSummary>
 
-## JGA ##
-* 検討する
-### Study ###
+</RecordSet>
+```
+
+### JSON ###
+
+
+## DRA/SUBMISSION ##
+## DRA/STUDY ## 
+## DRA/RUN ##
+## DRA/SAMPLE ##
+## DRA/EXPERIMENT ## 
+## DRA/ANALYSIS ##
+
+## JGA/Study ##
 * https://ddbj.nig.ac.jp/jga/viewer/view/study/JGAS00000000004
+
 ```
 #StudySet @StudySetType
 [
@@ -135,11 +225,12 @@
 }
 ]
 ```
-### Dataset ###
-### Policy ###
-
+## JGA/Dataset ##
+あとで
+## JGA/Policy ##
+あとで
 ## GEA ##
-
+あとで
 ## Trad ##
 * DDBJ Trad. Validator入力形式案
 https://github.com/ddbj/ddbj_validator/wiki/DDBJ-Annotated-Sequence-Validator
