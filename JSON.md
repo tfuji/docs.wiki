@@ -8,24 +8,34 @@
 ## 基本構造 ##
 * BioSample JSONに基づいた共通構造案
    * Setは配列で扱う
-   * Mandatory Element: identifier, name, title, description, dateCreated, dateModified, datePublished
+   * Mandatory Element: identifier, name, title, description, dateCreated, dateModified, datePublished, isPartOf
    * Optional Element:  organism, db_xrefs, attributes, qualifiers,...
 
 ```
   {
-    "identifier": "",
-    "dateCreated": "",
-    "dateModified": "",
-    "datePublished": "",
-    "name": "",
-    "title": "",
-    "description": "",
-    "db_xrefs": [
+    "identifier": "",    # schema:identifier
+    "type": "jga-dataset"# @type
+    "isPartOf": "JGA",   # schema:isPartOf, foaf:primaryTopic
+    "url": "",           # schema:url
+    "sameAs": "",        # schema:sameAs, (secondary)url
+    "dateCreated": "",   # schema:dateCreated
+    "dateModified": "",  # schema:dateModified
+    "datePublished": "", # schema:datePublished
+    "name": "",          # schema:name
+    "title": "",         # ddbj:title
+    "description": "",   # schema:description
+    "organism": {        # ddbj:organism
+      "type": "Taxonomy", # @type
+      "name": "Homo sapiens",
+      "identifier": "9606"
+      }         
+    "dbXrefs": [              # ddbj:dbXrefs, dcat:relation
       {
-        "name": "",
-        "identifier": ""
+        "type": "jga-study", # @type
+        "identifier": "xxxx" # schema:identifier
       }
     ]
+    "distribution": ["xxx.json","xxx.jsonld"] #TODO
   }
 ]
 ```
