@@ -36,7 +36,7 @@
         "url": "",
       }
     ],
-    distribution: [
+    distribution: [          #schema:distribution
       {
         type: "DataDownload",
         encodingFormat: "JSON",
