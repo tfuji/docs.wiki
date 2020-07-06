@@ -33,10 +33,22 @@
       {
         "type": "jga-study", # @type
         "identifier": "xxxx" # schema:identifier
+        "url": "",
+      }
+    ],
+    distribution: [
+      {
+        type: "DataDownload",
+        encodingFormat: "JSON",
+        contentUrl: "https%3A%2F%2Fddbj.nig.ac.jp%2Fresource%2Fjga-dataset%2FJGAD00000000059.json"
+      },
+      {
+        type: "DataDownload",
+        encodingFormat: "JSON-LD",
+        contentUrl: "https%3A%2F%2Fddbj.nig.ac.jp%2Fresource%2Fjga-dataset%2FJGAD00000000059.jsonld"
       }
     ]
-    "distribution": ["xxx.json","xxx.jsonld"] #TODO
-  }
+ }
 ]
 ```
 
