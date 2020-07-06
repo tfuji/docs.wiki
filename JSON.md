@@ -249,7 +249,42 @@
 ]
 ```
 ## JGA/Dataset ##
-あとで
+
+```
+{
+identifier: "JGAD00000000059",
+type: "jga-dataset",
+url: "https%3A%2F%2Fddbj.nig.ac.jp%2Fresource%2Fjga-dataset%2FJGAD00000000059",
+sameAs: null,
+isPartOf: "jga",
+organism: {
+  name: "Homo sapiens",
+  identifier: "9606"
+  },
+dbXrefs: [
+{ identifier: "JGAP00000000001", type: "POLICY", url: "https%3A%2F%2Fddbj.nig.ac.jp%2Fresource%2FPOLICY%2FJGAP00000000001"},
+{ identifier: "JGAS00000000059", type: "JGA_STUDY", url: "https%3A%2F%2Fddbj.nig.ac.jp%2Fresource%2FJGA_STUDY%2FJGAS00000000059"}
+],
+properties: {
+  center_name: "Individual",
+  DESCRIPTION: "RNA-Seq and DNA methylation data of human non-alcoholic fatty liver disease",
+  TITLE: "Human non-alcoholic fatty liver disease, RNA-Seq, DNA methylation analysis",
+  accession: "JGAD00000000059",
+  POLICY_REF: {
+    refcenter: "nbdc",
+    accession: "JGAP00000000001",
+    refname: "JGAP00000000001"
+  }
+},
+distribution: [
+  { type: "DataDownload", encodingFormat: "JSON", contentUrl: "https%3A%2F%2Fddbj.nig.ac.jp%2Fresource%2Fjga-dataset%2FJGAD00000000059.json"},
+  { type: "DataDownload", encodingFormat: "JSON-LD", contentUrl: "https%3A%2F%2Fddbj.nig.ac.jp%2Fresource%2Fjga-dataset%2FJGAD00000000059.jsonld"}
+],
+dateCreated: "2016-06-23 00:33:19.175935",
+dateModified: "2017-10-31 07:46:25.174",
+datePublished: "2017-03-09 04:55:22.259881"
+}
+```
 ## JGA/Policy ##
 あとで
 ## GEA ##
