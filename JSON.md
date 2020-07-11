@@ -1,9 +1,24 @@
-# DDBJ JGA/DRA/BioSample/BioProject JSON #
+# DDBJ全レコードのJSONを設計する #
 各レコード／オブジェクトについてElasticsearchロード用JSONを設計する
+## 対象レコード
+* JGA
+* DRA
+* BioProject
+* BioSample
+* Trad
+* GEA
+* Taxonomy
+* JVar
+* MetaboBank（予定）
 
 ## 関連情報 ##
 * https://github.com/inutano/sra_metadata_toolkit (DBCLS太田さん)
+* https://github.com/inutano/insdc-accessions
 * MicrobeDB.jp BioSample JSON (DM4) モデル
+* https://schema.org/mainEntity
+* https://github.com/inutano/chip-atlas/tree/master/rdf
+* https://gist.github.com/inutano/80cade97ae6375be9d0c4b5e48436642
+
 
 ## 基本構造 ##
 * BioSample JSONに基づいた共通構造案
