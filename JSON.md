@@ -18,6 +18,7 @@
 * https://schema.org/mainEntity
 * https://github.com/inutano/chip-atlas/tree/master/rdf
 * https://gist.github.com/inutano/80cade97ae6375be9d0c4b5e48436642
+* https://github.com/w3c/dxwg/wiki/Qualified-relations
 
 
 ## 基本構造 ##
